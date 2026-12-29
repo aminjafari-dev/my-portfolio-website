@@ -112,7 +112,7 @@ function page(product?: Product) {
        `<section ${a.id ? 'id="apps"><h2>Apps</h2>' : 'class="upcoming">'}<article class="wide"><a href="${url(a)}"><img src="${art(a)}" alt=""><div><h3>${a.name}</h3>${a.genre}</div></a>${a.id ? actions(a) : `<a class="preview" href="${url(a)}">Preview game ${icon("arrow")}</a>`}</article></section>`,
    )
    .join("")}
- </main><footer>${brand}<a href="/">Amin Jafari ↗</a></footer>
+ </main><footer>${brand}${product?.slug === "tumbledawn" ? `<a href="/play/tumbledawn/privacy/">Privacy policy</a>` : ""}<a href="/">Amin Jafari ↗</a></footer>
  ${product?.id ? `<aside hidden>${product.name}${store(product)}</aside>` : ""}
  <dialog><button id="close" aria-label="Close">${icon("close")}</button><h2></h2><img alt="Google Play QR code" hidden><input readonly aria-label="Link to share" hidden><p></p></dialog>
  </body></html>`;
